@@ -1,43 +1,28 @@
-// PLACEHOLDERS — replace these entries with real properties.
-//
-// How to edit:
-//   1. Change name, description, icon and photo on any object below.
-//   2. Add or remove objects in this array (the page numbers itself, starting at 1).
-//   3. Save the file and refresh the page (JavaScript must be on).
+// Property listings. Add or remove objects in this array;
+// the page numbers itself, starting at 1. Save and refresh (JavaScript on).
 //
 // Each entry is:
 //   {
 //     name:        "Property title",
 //     description: "A short description of the place.",
+//     note:        "Optional small note under the description.",
 //     icon:        "house" | "cottage" | "cabin" | "land",
+//     logo:        ""  or a PNG path such as "assets/img/palm-cove-logo.png",
+//     logoWebp:    ""  or a WebP path used as a picture source,
 //     photo:       ""  or a path such as "assets/img/property-1.jpg"
 //   }
 //
+// If logo is set, it is shown prominently on the card instead of the small icon.
 // Leave photo empty (or null) to keep the "Photo coming soon" placeholder.
 
 window.PROPERTIES = [
   {
-    name: "Property One — placeholder",
-    description: "Short description goes here.",
+    name: "Palm Cove Pool Villa",
+    description: "A four-bedroom pool villa in Siliguri with Moroccan-style touches.",
+    note: "More details coming soon",
     icon: "house",
-    photo: ""
-  },
-  {
-    name: "Property Two — placeholder",
-    description: "Short description goes here.",
-    icon: "cottage",
-    photo: ""
-  },
-  {
-    name: "Property Three — placeholder",
-    description: "Short description goes here.",
-    icon: "cabin",
-    photo: ""
-  },
-  {
-    name: "Property Four — placeholder",
-    description: "Short description goes here.",
-    icon: "land",
+    logo: "assets/img/palm-cove-logo.png",
+    logoWebp: "assets/img/palm-cove-logo.webp",
     photo: ""
   }
 ];

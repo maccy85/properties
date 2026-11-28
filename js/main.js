@@ -26,7 +26,7 @@
     return '<svg viewBox="0 0 24 24" focusable="false">' + ICONS[iconName(name)] + "</svg>";
   }
 
-  function safePhoto(value) {
+  function safeSrc(value) {
     if (value == null) return "";
     var src = String(value).trim();
     if (!src) return "";
@@ -35,13 +35,41 @@
     return src;
   }
 
+  function renderLogo(item, name) {
+    var logo = safeSrc(item && item.logo);
+    if (!logo) return "";
+    var webp = safeSrc(item && item.logoWebp);
+    var alt = escapeHtml(name + " logo");
+    var src = escapeHtml(logo);
+    var img =
+      '<img src="' +
+      src +
+      '" alt="' +
+      alt +
+      '" width="800" height="800">';
+    if (webp) {
+      return (
+        '<picture class="brand">' +
+        '<source type="image/webp" srcset="' +
+        escapeHtml(webp) +
+        '">' +
+        img +
+        "</picture>"
+      );
+    }
+    return '<div class="brand">' + img + "</div>";
+  }
+
   function renderCard(item, index) {
     var n = index + 1;
     var name = escapeHtml(item && item.name ? item.name : "Untitled property");
     var desc = escapeHtml(item && item.description ? item.description : "");
+    var note = escapeHtml(item && item.note ? item.note : "");
     var icon = iconName(item && item.icon);
-    var photo = safePhoto(item && item.photo);
+    var logoHtml = renderLogo(item, item && item.name ? item.name : "Untitled property");
+    var photo = safeSrc(item && item.photo);
     var media;
+    var hasLogo = Boolean(logoHtml);
 
     if (photo) {
       media =
@@ -57,22 +85,27 @@
         "<span>Photo coming soon</span></div>";
     }
 
+    var iconHtml = hasLogo
+      ? ""
+      : '<span class="icon" aria-hidden="true">' + iconSvg(icon) + "</span>";
+
     return (
       "<li>" +
       '<article class="card card-' +
       icon +
+      (hasLogo ? " card-has-logo" : "") +
       '">' +
       '<header class="card-head">' +
       '<span class="num" aria-hidden="true">' +
       n +
       "</span>" +
-      '<span class="icon" aria-hidden="true">' +
-      iconSvg(icon) +
-      "</span>" +
+      iconHtml +
       "<h2>" +
       name +
       "</h2></header>" +
+      logoHtml +
       (desc ? '<p class="desc">' + desc + "</p>" : "") +
+      (note ? '<p class="note">' + note + "</p>" : "") +
       media +
       "</article></li>"
     );
